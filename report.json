@@ -1,0 +1,113 @@
+{
+  "errors": [],
+  "stats": {
+    "world": {
+      "colliders": 9965,
+      "buildingsKept": 2031
+    },
+    "cars": {
+      "cars": 76,
+      "traffic": 26,
+      "parked": 44,
+      "police": 0,
+      "boats": 5,
+      "variants": 54
+    },
+    "boats": 5,
+    "interiors": [
+      "UMI COUNTER",
+      "CAFÉ BRISA",
+      "FORNO VIVO",
+      "BARREL & BLOOM"
+    ],
+    "dynamicsFurniture": 27,
+    "seatedPeds": 15
+  },
+  "steps": {
+    "walk": {
+      "displacement": 67,
+      "finite": true,
+      "groundedAtEnd": true
+    },
+    "drive": {
+      "distance": 122,
+      "maxSpeedKmh": 205.2,
+      "finite": true
+    },
+    "exitCar": {
+      "playerFinite": true,
+      "carFwdSpeed": 0
+    },
+    "bridge": {
+      "startX": 4581,
+      "targetX": 5230,
+      "endX": 5190,
+      "reached": true,
+      "bumps": 0,
+      "maxVy": 11.3,
+      "finite": true
+    },
+    "swim": {
+      "sawSwimming": true,
+      "climbedOut": true,
+      "finite": true
+    },
+    "collision": {
+      "endDistToCenter": 29.8,
+      "halfDiag": 24.6,
+      "noPassThrough": true,
+      "finite": true
+    },
+    "uiStates": {
+      "pause": {
+        "finite": true,
+        "movedWhileOpen": true
+      },
+      "map": {
+        "finite": true,
+        "movedWhileOpen": true
+      },
+      "phone": {
+        "finite": true,
+        "movedWhileOpen": true
+      },
+      "wheel": {
+        "finite": true,
+        "movedWhileOpen": true
+      },
+      "afterCloseFinite": true
+    }
+  },
+  "perf": {
+    "renderMsAvg": 49.6,
+    "renderMsMax": 448.5,
+    "geometries": 170,
+    "textures": 13,
+    "calls": 194,
+    "triangles": 228448,
+    "note": "SwiftShader software rendering in this VM; numbers are a floor, real GPUs will be far faster."
+  },
+  "audits": {
+    "groundProbe": {
+      "checked": 1093,
+      "misses": 0,
+      "skipped": 57,
+      "maxErr": 1.248,
+      "worst": {
+        "x": 5345,
+        "zN": 1606,
+        "expect": 0.12,
+        "hit": 1.4
+      },
+      "missSamples": []
+    },
+    "buildingOverlapsApprox": {
+      "pairsChecked": 2293,
+      "potentialOverlaps": 1
+    }
+  },
+  "simSteps": 6364,
+  "ok": true,
+  "harnessErrors": [],
+  "generatedAt": "2026-12-28T15:06:17.588Z"
+}

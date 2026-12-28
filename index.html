@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zona Sur: Marea City — Original Open-World Sandbox</title>
+<meta name="description" content="Original open-world driving/crime sandbox in a real-scale OSM Miami-inspired city. All names, brands, art and music are original." />
+<link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-DDfHlQP1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BxcUSoz4.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <canvas id="minimap" width="232" height="232"></canvas>
+  <div id="hud-right">
+    <div id="cash">$250</div>
+    <div id="wanted" title="Wanted level"></div>
+    <div id="speed">0 km/h</div>
+    <div id="clock">10:00</div>
+  </div>
+  <div id="objective"></div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="perf"></div>
+  <div id="weaponbar" class="hidden"><span data-w="0">Fists</span><span data-w="1">Pistol</span></div>
+  <div id="crosshair" class="hidden">+</div>
+</div>
+
+<!-- Start / help overlay (all UI artwork is original CSS/canvas) -->
+<div id="startscreen">
+  <h1>ZONA SUR</h1>
+  <p class="sub">Marea City — an original open-world sandbox over a real-scale Miami street map (OSM).</p>
+  <div class="cols">
+    <div>
+      <h2>Move</h2>
+      <ul>
+        <li><b>W A S D</b> walk / drive · <b>Shift</b> sprint · <b>Space</b> jump (on foot) / handbrake (in car)</li>
+        <li><b>Mouse drag</b> camera · <b>wheel</b> zoom · <b>C</b> hood cam</li>
+        <li><b>E</b> enter/exit car or boat · interact at counters</li>
+        <li><b>1 / 2</b> fists / pistol · <b>click</b> shoot</li>
+      </ul>
+    </div>
+    <div>
+      <h2>City</h2>
+      <ul>
+        <li><b>M</b> map with GPS route (drag to pan, wheel zoom)</li>
+        <li><b>P</b> phone (jobs & messages) · <b>Esc</b> pause</li>
+        <li><b>R</b> radio · <b>H</b> headlights · <b>0</b> mute audio</li>
+        <li>Swim in the ocean/bay — climb out at the beach. Enter the shops on Ocean Drive: eat, buy, or rob (hold E).</li>
+      </ul>
+    </div>
+  </div>
+  <button id="playBtn">▶ &nbsp;Play</button>
+  <p class="fine">Original game, art, names and procedural music. Street layout data © OpenStreetMap contributors (ODbL). Audio starts only after you press Play.</p>
+</div>
+
+<!-- Pause map -->
+<div id="mapwrap" class="hidden">
+  <canvas id="bigmap"></canvas>
+  <div id="maphint">GPS route to objective · drag pan · wheel zoom · <b>M</b>/<b>Esc</b> close</div>
+</div>
+
+<!-- Phone -->
+<div id="phone" class="hidden">
+  <div class="phone-head">SURFONO <span id="phone-clock">10:00</span></div>
+  <div id="phone-msgs"></div>
+  <div class="phone-foot"><b>P</b>/<b>Esc</b> close</div>
+</div>
+
+<!-- Pause -->
+<div id="pause" class="hidden">
+  <h2>PAUSED</h2>
+  <button id="resumeBtn">Resume</button>
+  <button id="restartBtn">Respawn on Ocean Drive</button>
+  <p><b>Esc</b> resume · <b>M</b> map · <b>P</b> phone</p>
+</div>
+
+<!-- Death / busted -->
+<div id="down" class="hidden"><h1 id="down-title">WASTED</h1><p id="down-sub"></p></div>
+
+<!-- Weapon wheel -->
+<div id="wheel" class="hidden"><div class="wheel-slot" data-w="0">Fists</div><div class="wheel-slot" data-w="1">Pistol</div></div>
+
+<pre id="bench-results" class="hidden"></pre>
+</body>
+</html>
