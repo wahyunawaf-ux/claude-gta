@@ -1,0 +1,6 @@
+node_modules/
+dist/
+tools/shots/
+tools/report.json
+report.json
+*.log
