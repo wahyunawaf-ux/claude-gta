@@ -1,0 +1,334 @@
+{
+  "base": "http://127.0.0.1:5173/",
+  "generatedAt": "2026-12-31T12:57:14.100Z",
+  "steps": {
+    "start": {
+      "started": true,
+      "playerStart": {
+        "x": 6486.10009765625,
+        "y": 1.340000033378601,
+        "z": -1359.6419677734375
+      }
+    },
+    "walkToCar": {
+      "label": "walkToCar",
+      "reached": true,
+      "endDist": 3.1,
+      "endPos": {
+        "x": 6490.0693359375,
+        "y": 0.9100974798202515,
+        "z": -1362.233154296875
+      },
+      "basis": {
+        "fwd": {
+          "x": -0.002125393711685939,
+          "z": 0.9999977413482344
+        },
+        "right": {
+          "x": -0.9999977413482344,
+          "z": -0.002125393711685939
+        },
+        "walkCalibMeters": [
+          0.22973684702053515,
+          0.22998050114657745
+        ]
+      },
+      "recalibrations": 0
+    },
+    "enterCar": {
+      "inCar": true
+    },
+    "drive": {
+      "startPos": {
+        "x": 6493,
+        "z": -1363
+      },
+      "endPos": {
+        "x": 6503,
+        "z": -1363
+      },
+      "distance": 9,
+      "maxSpeedKmh": 31,
+      "endSpeedKmh": 23,
+      "yawChangeSteerRad": 0.02,
+      "hadMovement": true,
+      "samples": [
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 3
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 3
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 3
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 6
+        },
+        {
+          "x": 6495,
+          "z": -1363,
+          "kmh": 22
+        },
+        {
+          "x": 6495,
+          "z": -1363,
+          "kmh": 25
+        },
+        {
+          "x": 6495,
+          "z": -1363,
+          "kmh": 25
+        },
+        {
+          "x": 6496,
+          "z": -1363,
+          "kmh": 28
+        },
+        {
+          "x": 6496,
+          "z": -1363,
+          "kmh": 28
+        },
+        {
+          "x": 6496,
+          "z": -1363,
+          "kmh": 31
+        },
+        {
+          "x": 6496,
+          "z": -1363,
+          "kmh": 31
+        }
+      ]
+    },
+    "exitCar": {
+      "inCar": false,
+      "player": {
+        "x": 6504.84814453125,
+        "y": 1.100100040435791,
+        "z": -1361.4788818359375
+      }
+    },
+    "mapOverlay": {
+      "overlay": "map"
+    },
+    "phoneOverlay": {
+      "overlay": "phone"
+    },
+    "pauseOverlay": {
+      "overlay": "pause"
+    },
+    "overlaysClosed": null,
+    "wanted": {
+      "before": 0,
+      "after": 0.9773333333333334,
+      "hud": "★★★★★",
+      "cashBefore": 250,
+      "shotLog": [
+        {
+          "click": 1,
+          "shotsFiredDelta": 1,
+          "wanted": 0.25
+        },
+        {
+          "click": 2,
+          "shotsFiredDelta": 0,
+          "wanted": 0.25
+        },
+        {
+          "click": 3,
+          "shotsFiredDelta": 0,
+          "wanted": 0.24
+        },
+        {
+          "click": 4,
+          "shotsFiredDelta": 1,
+          "wanted": 0.49
+        },
+        {
+          "click": 5,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        },
+        {
+          "click": 6,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        },
+        {
+          "click": 7,
+          "shotsFiredDelta": 1,
+          "wanted": 0.74
+        },
+        {
+          "click": 8,
+          "shotsFiredDelta": 0,
+          "wanted": 0.73
+        },
+        {
+          "click": 9,
+          "shotsFiredDelta": 1,
+          "wanted": 0.98
+        },
+        {
+          "click": 10,
+          "shotsFiredDelta": 0,
+          "wanted": 0.98
+        }
+      ]
+    },
+    "walkIntoShop": {
+      "legToDoor": {
+        "label": "walkToDoor",
+        "reached": true,
+        "endDist": 0.6,
+        "endPos": {
+          "x": 6480.2275390625,
+          "y": 1.0247323513031006,
+          "z": -1367.5733642578125
+        },
+        "basis": {
+          "fwd": {
+            "x": 0,
+            "z": 1
+          },
+          "right": {
+            "x": -1,
+            "z": 0
+          },
+          "walkCalibMeters": [
+            0.230224609375,
+            0
+          ]
+        },
+        "recalibrations": 0
+      },
+      "legInside": {
+        "label": "walkIntoShop",
+        "reached": false,
+        "endDist": 0.5,
+        "endPos": {
+          "x": 6479.59716796875,
+          "y": 1.02996027469635,
+          "z": -1366.4912109375
+        },
+        "basis": {
+          "fwd": {
+            "x": 0,
+            "z": 1
+          },
+          "right": {
+            "x": -1,
+            "z": 0
+          },
+          "walkCalibMeters": [
+            0.230224609375,
+            0
+          ]
+        },
+        "recalibrations": 0
+      },
+      "legCounter": {
+        "label": "walkToCounter",
+        "reached": true,
+        "endDist": 2.1,
+        "endPos": {
+          "x": 6477.1201171875,
+          "y": 1.0297387838363647,
+          "z": -1364.7017822265625
+        },
+        "basis": {
+          "fwd": {
+            "x": 0,
+            "z": 1
+          },
+          "right": {
+            "x": -1,
+            "z": 0
+          },
+          "walkCalibMeters": [
+            0.230224609375,
+            0
+          ]
+        },
+        "recalibrations": 0
+      },
+      "shop": "UMI COUNTER"
+    },
+    "shopBuy": {
+      "distToCenter": 2.1,
+      "cashBefore": 250,
+      "cashAfter": 232,
+      "prompt": "UMI COUNTER — E buy $18 · hold E to rob"
+    },
+    "shopRob": {
+      "completed": true,
+      "heldMs": 35403,
+      "cashBefore": 232,
+      "cashAfter": 412,
+      "wantedBefore": 0.8699013333328565,
+      "wantedAfter": 2.841901333332857,
+      "prompt": ""
+    },
+    "walkOutShop": {
+      "label": "walkOutShop",
+      "reached": true,
+      "endDist": 2,
+      "endPos": {
+        "x": 6482.486328125,
+        "y": 0.9090939164161682,
+        "z": -1370.0699462890625
+      },
+      "basis": {
+        "fwd": {
+          "x": 0,
+          "z": 1
+        },
+        "right": {
+          "x": -1,
+          "z": 0
+        },
+        "walkCalibMeters": [
+          0.230224609375,
+          0
+        ]
+      },
+      "recalibrations": 0
+    },
+    "final": {
+      "playerFinite": true,
+      "player": {
+        "x": 6482.486328125,
+        "y": 0.9096940159797668,
+        "z": -1370.0699462890625
+      },
+      "wanted": 2.7955053333326236,
+      "cash": 412
+    }
+  },
+  "errors": []
+}

@@ -476,7 +476,7 @@ function interactKey() {
     if (state.cash >= shop.price) {
       state.cash -= shop.price;
       state.buyCd = 1.2;
-      toast(`${shop.name} — ${shop.key === "sushi" ? "Omakase tasted!" : shop.key === "cafe" ? "Cortado + croissant enjoyed" : shop.key === "pizza" ? "Wood-fired slice demolished" : "Cocktail served. Cheers!"} (-$${shop.price})`, 2200);
+      toast(`${shop.name} — ${shop.shop === "sushi" ? "Omakase tasted!" : shop.shop === "cafe" ? "Cortado + croissant enjoyed" : shop.shop === "pizza" ? "Wood-fired slice demolished" : "Cocktail served. Cheers!"} (-$${shop.price})`, 2200);
       audio.blip("cash");
       peds.triggerFlee(shop.x, -shop.zN, 0.5);
     } else toast("Not enough cash — drive the gold jobs", 1800);
@@ -688,7 +688,7 @@ function sizeBigMap() {
     const fp = focusPosSafe();
     mapView.s = Math.max(bm.width, bm.height) / 900;
     mapView.px = bm.width / 2 - ratioX(fp.x) * mapView.s;
-    mapView.py = bm.height / 2 - ratioY(-fp.z) * mapView.s;
+    mapView.py = bm.height / 2 - ratioY(fp.z) * mapView.s; // ratioY already negates three-z; extra minus pushed the whole map off-screen
     mapView.init = true;
   }
 }
@@ -776,6 +776,7 @@ function updatePrompt() {
   if (state.overlay) { el.innerHTML = ""; return; }
   const p = player.pos();
   const shop = nearestShop(p.x, p.z);
+  if (shop && state.rob.shop === shop.name && state.rob.t > 0) return; // holdRob owns the prompt this frame ("Robbing… %")
   if (shop && !state.rob.cooldowns.has(shop.name) && state.rob.shop !== shop.name) {
     el.innerHTML = `<b>${shop.name}</b> — <b>E</b> buy $${shop.price} · hold <b>E</b> to rob`;
     return;
@@ -1084,6 +1085,39 @@ async function runBench() {
       res.steps.swim = { sawSwimming: sawSwim, climbedOut: climbed, finite: finite(player.pos()) };
     } else res.steps.swim = { note: "no deep water found east of spawn" };
 
+    // 4b) shop entry: walk through every shop door from outside (ghost-collider regression).
+    // Places the player 7m out along the door normal, then steers wishDir at the interact
+    // point inside, then back out. Fails if a suppressed building collider remains.
+    {
+      const results = [];
+      for (const site of interiors.sites) {
+        const ip = site.interactPoint;
+        const ox = Math.sin(site.yaw), oz = Math.cos(site.yaw);
+        const out = { x: ip.x + ox * 7, z: ip.z + oz * 7 };
+        player.setPosition(out.x, h(out.x, -out.z) + 1.2, out.z);
+        await runSteps(60, () => ({ wishDir: new THREE.Vector3(0, 0, 0), speedMul: 1 }));
+        const walkToward = (tx, tz) => {
+          const pp = player.pos();
+          const dx = tx - pp.x, dz = tz - pp.z;
+          const l = Math.hypot(dx, dz) || 1;
+          return { wishDir: new THREE.Vector3(dx / l, 0, dz / l), speedMul: 1 };
+        };
+        await runSteps(900, () => walkToward(ip.x, ip.z));
+        const ep = player.pos();
+        const endDistIn = Math.hypot(ep.x - ip.x, ep.z - ip.z);
+        await runSteps(900, () => walkToward(out.x, out.z));
+        const op = player.pos();
+        const endDistOut = Math.hypot(op.x - out.x, op.z - out.z);
+        results.push({
+          shop: site.name, suppressed: site.buildingIndex,
+          entered: endDistIn < 2.2, endDistIn: Math.round(endDistIn * 10) / 10,
+          exited: endDistOut < 2.6, endDistOut: Math.round(endDistOut * 10) / 10,
+          finite: finite(ep),
+        });
+      }
+      res.steps.shopEntry = { allEntered: results.length === interiors.sites.length && results.every((r) => r.entered && r.exited && r.finite), sites: results };
+    }
+
     // 5) collision: ram a big building, ensure no pass-through / NaN
     {
       let target = null;
@@ -1196,7 +1230,7 @@ async function runBench() {
       res.simSteps = simSteps;
     }
     res.errors = [...errors];
-    res.ok = errors.length === 0 && res.audits.groundProbe.maxErr < 1.5 && res.audits.groundProbe.misses <= Math.max(2, res.audits.groundProbe.checked * 0.02) && res.steps.walk?.finite && res.steps.bridge?.finite && !res.firstNaN;
+    res.ok = errors.length === 0 && res.audits.groundProbe.maxErr < 1.5 && res.audits.groundProbe.misses <= Math.max(2, res.audits.groundProbe.checked * 0.02) && res.steps.walk?.finite && res.steps.bridge?.finite && res.steps.shopEntry?.allEntered && !res.firstNaN;
   } catch (e) {
     res.ok = false;
     res.crash = String(e.stack || e);

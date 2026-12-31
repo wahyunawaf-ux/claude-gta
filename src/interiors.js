@@ -53,7 +53,10 @@ export function chooseInteriorSites(data, spawn) {
     }
     const dirx = rx - poi.x, dirz = -(rz - poi.zN); // three coords
     yaw = Math.atan2(dirx, dirz);
-    sites.push({ ...SHOP_DEFS[i], x: poi.x, zN: poi.zN, yaw, buildingIndex: bd2 < 900 ? bi : -1, poiType: poi.type });
+    // Suppress the nearest building when it plausibly overlaps the shop unit footprint.
+    // (Was gated on bd2 = road distance: 3 of 4 sites got -1 and kept a ghost building
+    // collider + mesh over the shop, freezing the player at the door.)
+    sites.push({ ...SHOP_DEFS[i], x: poi.x, zN: poi.zN, yaw, buildingIndex: bd < 4900 ? bi : -1, poiType: poi.type });
   }
   return sites;
 }
@@ -209,7 +212,7 @@ export function buildInteriors(scene, RB, phys, sites, heightAt) {
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffd9a0 }));
         lamp.position.set(-3.5 + i * 2.4, 2.9, -3.0); g.add(lamp);
       }
-      interact.push({ shop: site.key, name: site.name, price: site.price, x: site.x, zN: site.zN });
+      interact.push({ shop: site.key, name: site.name, price: site.price, robYield: site.robYield, x: site.x, zN: site.zN });
     }
 
     if (site.key === "cafe") {
@@ -260,7 +263,7 @@ export function buildInteriors(scene, RB, phys, sites, heightAt) {
         localToWorldSeat(tx + 0.95, 0.46, tz + 0.4, Math.PI * 0.85, "patron");
       }
       localToWorldSeat(-2.9, 0, -4.5, 0, "barista");
-      interact.push({ shop: site.key, name: site.name, price: site.price, x: site.x, zN: site.zN });
+      interact.push({ shop: site.key, name: site.name, price: site.price, robYield: site.robYield, x: site.x, zN: site.zN });
     }
 
     if (site.key === "pizza") {
@@ -312,7 +315,7 @@ export function buildInteriors(scene, RB, phys, sites, heightAt) {
         }
       }
       localToWorldSeat(-1.5, 0, -3.6, 0, "chef");
-      interact.push({ shop: site.key, name: site.name, price: site.price, x: site.x, zN: site.zN });
+      interact.push({ shop: site.key, name: site.name, price: site.price, robYield: site.robYield, x: site.x, zN: site.zN });
     }
 
     if (site.key === "bar") {
@@ -374,7 +377,7 @@ export function buildInteriors(scene, RB, phys, sites, heightAt) {
         if (i % 2 === 0) localToWorldSeat(sx, 0.83, -2.35, Math.PI, "patron");
       }
       localToWorldSeat(-1.2, 0, -4.3, 0, "bartender");
-      interact.push({ shop: site.key, name: site.name, price: site.price, x: site.x, zN: site.zN });
+      interact.push({ shop: site.key, name: site.name, price: site.price, robYield: site.robYield, x: site.x, zN: site.zN });
     }
 
     site.center = { x: site.x, zThree: -site.zN };
