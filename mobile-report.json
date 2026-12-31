@@ -1,0 +1,125 @@
+{
+  "base": "http://127.0.0.1:5173/",
+  "generatedAt": "2026-12-31T14:24:40.395Z",
+  "results": {
+    "boot": {
+      "touchClass": true,
+      "vw": 390,
+      "vh": 844,
+      "touchuiHiddenBeforePlay": true
+    },
+    "menuPlayBtn": {
+      "x": 27.296875,
+      "y": 745.875,
+      "w": 335.390625,
+      "h": 58,
+      "right": 362.6875,
+      "bottom": 803.875,
+      "inView": true
+    },
+    "afterPlay": {
+      "player": {
+        "x": 6486.10009765625,
+        "y": 0.9100868105888367,
+        "z": -1359.6419677734375
+      },
+      "car": {
+        "x": 6493.10009765625,
+        "z": -1362.6419677734375,
+        "fwdSpeed": -0.00005649204154198172
+      },
+      "inCar": false,
+      "started": true,
+      "overlay": null,
+      "weapon": 0,
+      "shotsFired": 0,
+      "touchClass": true,
+      "touchuiHidden": false,
+      "fireHidden": true,
+      "interactLabel": "E",
+      "jumpLabel": "JUMP",
+      "vw": 390,
+      "vh": 844
+    },
+    "stickWalk": {
+      "before": {
+        "x": 6486.1,
+        "z": -1359.6
+      },
+      "after": {
+        "x": 6486.1,
+        "z": -1354.4
+      },
+      "displacement": 5.3
+    },
+    "enterCarBtn": {
+      "placedNear": {
+        "x": 6490.60009765625,
+        "zN": 1362.6419677734375
+      },
+      "inCar": true
+    },
+    "stickDrive": {
+      "startPos": {
+        "x": 6493,
+        "z": -1363
+      },
+      "curPos": {
+        "x": 6498,
+        "z": -1363
+      },
+      "curSpeedKmh": 37,
+      "displacement": 4.3,
+      "interactLabelInCar": "EXIT",
+      "jumpLabelInCar": "BRAKE"
+    },
+    "exitCarBtn": {
+      "inCar": false
+    },
+    "mapBtn": {
+      "overlay": "map"
+    },
+    "mapClosed": {
+      "overlay": null
+    },
+    "weaponBtn": {
+      "weapon": 1,
+      "fireHidden": false
+    },
+    "fireBtn": {
+      "shotsFiredDelta": 2
+    },
+    "landscape": {
+      "vw": 844,
+      "vh": 390,
+      "joyInView": true,
+      "interactInView": true,
+      "minimapInView": true
+    },
+    "final": {
+      "player": {
+        "x": 6507.865234375,
+        "y": 0.9100991487503052,
+        "z": -1361.1669921875
+      },
+      "car": {
+        "x": 6507.8984375,
+        "z": -1362.6419677734375,
+        "fwdSpeed": -0.0007327268066473999
+      },
+      "inCar": false,
+      "started": true,
+      "overlay": null,
+      "weapon": 1,
+      "shotsFired": 2,
+      "touchClass": true,
+      "touchuiHidden": false,
+      "fireHidden": false,
+      "interactLabel": "E",
+      "jumpLabel": "JUMP",
+      "vw": 844,
+      "vh": 390
+    }
+  },
+  "errors": []
+}
