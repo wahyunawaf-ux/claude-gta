@@ -23,6 +23,13 @@ Open the deployed GitHub Pages link (or run locally, below) and press **Play**.
 | Phone | P · Radio R · Headlights H · Mute 0 |
 | Pause | Esc |
 
+**Touch devices** (coarse pointer, or force with `?touch=1`): left virtual stick
+(analog — push to the edge to sprint; proportional throttle/brake/steer in cars),
+drag to look, pinch to zoom (camera and GPS map), on-screen **E** button
+(tap to enter/buy, hold to rob), **JUMP/BRAKE** hold button, **FIRE** button with
+pistol, and a utility row (MAP / PHONE / PAUSE / CAM / LIGHT / RADIO / GUN).
+Layout adapts to portrait and landscape phones with safe-area insets.
+
 Features: enterable sushi counter (working conveyor), espresso café, wood-fired
 pizzeria (flickering oven), cocktail bar (back-bar bottles, taps) — furniture has
 real mass and can be knocked over; carjacking, traffic, police pursuits and a
@@ -43,6 +50,7 @@ python3 tools/build_osm.py
 # headless play-test (muted Chromium + SwiftShader) against the preview build
 node tools/bench.mjs bench    # writes report.json + tools/shots/bench-final.png
 node tools/bench.mjs shots    # showcase screenshots
+BASE=http://127.0.0.1:5173/ node tools/mobile_test.mjs   # touch-emulation play-test (writes mobile-report.json)
 python3 tools/audit_maps.py   # tools/audit/*.png
 ```
 

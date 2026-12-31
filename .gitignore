@@ -5,3 +5,4 @@ tools/report.json
 report.json
 *.log
 tools/shots-live/
+tools/shots-mobile/

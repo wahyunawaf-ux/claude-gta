@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a141c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <title>Zona Sur: Marea City — Original Open-World Sandbox</title>
 <meta name="description" content="Original open-world driving/crime sandbox in a real-scale OSM Miami-inspired city. All names, brands, art and music are original." />
 <link rel="icon" href="data:," />
@@ -25,6 +29,25 @@
   <div id="perf"></div>
   <div id="weaponbar" class="hidden"><span data-w="0">Fists</span><span data-w="1">Pistol</span></div>
   <div id="crosshair" class="hidden">+</div>
+</div>
+
+<!-- Touch controls: sibling of #hud (not child) so it stays tappable above map/phone/pause overlays -->
+<div id="touchui" class="hidden">
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <div id="touchUtils">
+    <button type="button" data-act="map">MAP</button>
+    <button type="button" data-act="phone">PHONE</button>
+    <button type="button" data-act="pause">PAUSE</button>
+    <button type="button" data-act="cam">CAM</button>
+    <button type="button" data-act="lights">LIGHT</button>
+    <button type="button" data-act="radio">RADIO</button>
+    <button type="button" data-act="weapon">GUN</button>
+  </div>
+  <div id="touchBtns">
+    <button type="button" id="btnFire" class="tbtn fire hidden">FIRE</button>
+    <button type="button" id="btnJump" class="tbtn">JUMP</button>
+    <button type="button" id="btnInteract" class="tbtn big">E</button>
+  </div>
 </div>
 
 <!-- Start / help overlay (all UI artwork is original CSS/canvas) -->
@@ -51,6 +74,16 @@
       </ul>
     </div>
   </div>
+  <div class="cols touch-only" id="touchHelp">
+    <div>
+      <h2>Touch controls</h2>
+      <ul>
+        <li><b>Left stick</b> move / drive — push to the edge to sprint · <b>drag</b> to look · <b>pinch</b> to zoom</li>
+        <li><b>E</b> enter/exit &amp; buy at counters — <b>hold E</b> to rob · hold <b>JUMP/BRAKE</b> to jump or handbrake</li>
+        <li>Top-right buttons: map, phone, pause, camera, lights, radio, weapon (FIRE appears with the pistol)</li>
+      </ul>
+    </div>
+  </div>
   <button id="playBtn">▶ &nbsp;Play</button>
   <p class="fine">Original game, art, names and procedural music. Street layout data © OpenStreetMap contributors (ODbL). Audio starts only after you press Play.</p>
 </div>
@@ -58,7 +91,7 @@
 <!-- Pause map -->
 <div id="mapwrap" class="hidden">
   <canvas id="bigmap"></canvas>
-  <div id="maphint">GPS route to objective · drag pan · wheel zoom · <b>M</b>/<b>Esc</b> close</div>
+  <div id="maphint">GPS route to objective · drag pan · pinch/wheel zoom · <b>M</b>/<b>Esc</b>/button close</div>
 </div>
 
 <!-- Phone -->

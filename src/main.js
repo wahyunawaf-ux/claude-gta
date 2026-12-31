@@ -15,6 +15,9 @@ import { mulberry32, clamp, lerp, smoothstep, angleLerp } from "./util.js";
 const params = new URLSearchParams(location.search);
 const BENCH = params.has("bench");
 const SHOT = params.has("shot");
+// Touch-capable device (or forced with ?touch=1 for testing/emulation)
+const IS_TOUCH = params.has("touch") || (typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches) || "ontouchstart" in window;
+if (IS_TOUCH) document.body.classList.add("touch");
 const errors = [];
 window.addEventListener("error", (e) => errors.push(String(e.message || e)));
 const _origError = console.error.bind(console);
@@ -25,7 +28,7 @@ const rnd = mulberry32(20261228);
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: !BENCH, powerPreference: "high-performance" });
-renderer.setPixelRatio(BENCH ? 1 : Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(BENCH ? 1 : Math.min(devicePixelRatio, IS_TOUCH ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = !BENCH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -42,7 +45,7 @@ const hemi = new THREE.HemisphereLight(0xbfe3ff, 0x8a7a5c, 0.9);
 scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff2d8, 2.6);
 sun.castShadow = !BENCH;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.set(IS_TOUCH ? 1024 : 2048, IS_TOUCH ? 1024 : 2048);
 sun.shadow.camera.left = -90; sun.shadow.camera.right = 90;
 sun.shadow.camera.top = 90; sun.shadow.camera.bottom = -90;
 sun.shadow.camera.near = 10; sun.shadow.camera.far = 520;
@@ -65,6 +68,8 @@ const state = {
   dead: false,
 };
 const keys = new Set();
+// Virtual joystick state (analog): x right+, y down+ (screen coords), magnitude <= ~1
+const touchAxis = { x: 0, y: 0, active: false };
 let camYaw = Math.PI, camPitch = 0.32, camDist = 7;
 let camFreeT = 0; // seconds since user dragged (car chase auto-align)
 let benchMode = BENCH;
@@ -225,7 +230,7 @@ function newObjective(first = false) {
   marker.position.set(x, Math.max(worldCtx.heightAt(x, zN), 0) + 0.2, -zN);
   marker.visible = true;
   state.routeT = 0; state.routePts = null;
-  $("objective").innerHTML = `Reach the ${kindName} <b>${Math.round(best.d)} m</b> away — follow the gold route (M for map)`;
+  $("objective").innerHTML = `Reach the ${kindName} <b>${Math.round(best.d)} m</b> away — follow the gold route (${IS_TOUCH ? "tap MAP" : "M for map"})`;
   phoneMsg(`New job: head to the ${kindName} marked gold. Cash on delivery.`);
 }
 function focusPosSafe() {
@@ -317,16 +322,33 @@ function bindInput() {
     }
   });
   addEventListener("blur", () => keys.clear());
-  // camera drag + click shoot
+  // camera drag + click shoot + two-finger pinch zoom (touch)
   let dragging = false, lastX = 0, lastY = 0, downT = 0, moved = 0;
   let mouseX = innerWidth / 2;
   window.__mouseX = mouseX;
+  const camPtrs = new Map();
+  let camPinch = 0;
   renderer.domElement.addEventListener("pointerdown", (e) => {
+    camPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (camPtrs.size >= 2) {
+      const [a, b] = [...camPtrs.values()];
+      camPinch = Math.hypot(a.x - b.x, a.y - b.y);
+      dragging = false; // pinch owns the gesture; also suppresses tap-shoot for this gesture
+      return;
+    }
     dragging = true; lastX = e.clientX; lastY = e.clientY; downT = performance.now(); moved = 0;
     mouseX = e.clientX; window.__mouseX = mouseX;
   });
   addEventListener("pointermove", (e) => {
     mouseX = e.clientX; window.__mouseX = mouseX;
+    if (camPtrs.has(e.pointerId)) camPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (camPtrs.size >= 2) {
+      const [a, b] = [...camPtrs.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (camPinch > 0 && d > 0) camDist = clamp(camDist * (camPinch / d), 3.2, 42);
+      camPinch = d;
+      return;
+    }
     if (!dragging) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     moved += Math.abs(dx) + Math.abs(dy);
@@ -335,23 +357,61 @@ function bindInput() {
     camPitch = clamp(camPitch + dy * 0.004, -0.15, 1.25);
     camFreeT = 0;
   });
-  addEventListener("pointerup", (e) => {
-    if (dragging && moved < 6 && performance.now() - downT < 350 && state.weapon === 1 && !state.currentCar && !state.overlay && state.started) shoot();
-    dragging = false;
-  });
+  const camPtrEnd = (e) => {
+    const wasPinch = camPtrs.size >= 2;
+    camPtrs.delete(e.pointerId);
+    if (camPtrs.size < 2) camPinch = 0;
+    if (dragging && !wasPinch && moved < 6 && performance.now() - downT < 350 && state.weapon === 1 && !state.currentCar && !state.overlay && state.started) shoot();
+    if (camPtrs.size === 0) dragging = false;
+  };
+  addEventListener("pointerup", camPtrEnd);
+  addEventListener("pointercancel", camPtrEnd);
   renderer.domElement.addEventListener("wheel", (e) => {
     camDist = clamp(camDist * Math.exp(e.deltaY * 0.0011), 3.2, 42);
   }, { passive: true });
-  // big-map pan/zoom
+  // big-map pan/zoom (+ two-finger pinch zoom on touch)
   const bm = $("bigmap");
   let mapDrag = null;
-  bm.addEventListener("pointerdown", (e) => { mapDrag = { x: e.clientX, y: e.clientY }; bm.setPointerCapture(e.pointerId); });
+  const mapPtrs = new Map();
+  let mapPinch = 0;
+  const mapPtrPos = () => [...mapPtrs.values()];
+  bm.addEventListener("pointerdown", (e) => {
+    mapPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { bm.setPointerCapture(e.pointerId); } catch {}
+    if (mapPtrs.size >= 2) {
+      const [a, b] = mapPtrPos();
+      mapPinch = Math.hypot(a.x - b.x, a.y - b.y);
+      mapDrag = null;
+    } else mapDrag = { x: e.clientX, y: e.clientY };
+  });
   bm.addEventListener("pointermove", (e) => {
+    if (!mapPtrs.has(e.pointerId)) return;
+    mapPtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (mapPtrs.size >= 2) {
+      const [a, b] = mapPtrPos();
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (mapPinch > 0 && d > 0) {
+        const ns = clamp(mapView.s * (d / mapPinch), 0.05, 3.2);
+        const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        mapView.px = mx - (mx - mapView.px) * (ns / mapView.s);
+        mapView.py = my - (my - mapView.py) * (ns / mapView.s);
+        mapView.s = ns;
+      }
+      mapPinch = d;
+      return;
+    }
     if (!mapDrag) return;
     mapView.px += e.clientX - mapDrag.x; mapView.py += e.clientY - mapDrag.y;
     mapDrag = { x: e.clientX, y: e.clientY };
   });
-  bm.addEventListener("pointerup", () => (mapDrag = null));
+  const mapPtrEnd = (e) => {
+    mapPtrs.delete(e.pointerId);
+    if (mapPtrs.size < 2) mapPinch = 0;
+    if (mapPtrs.size === 1) { const [p] = mapPtrPos(); mapDrag = { x: p.x, y: p.y }; }
+    else if (mapPtrs.size === 0) mapDrag = null;
+  };
+  bm.addEventListener("pointerup", mapPtrEnd);
+  bm.addEventListener("pointercancel", mapPtrEnd);
   bm.addEventListener("wheel", (e) => {
     const f = Math.exp(-e.deltaY * 0.0012);
     const ns = clamp(mapView.s * f, 0.05, 3.2);
@@ -362,6 +422,7 @@ function bindInput() {
   $("playBtn").addEventListener("click", () => { audio.init(); startGame(false); });
   $("resumeBtn").addEventListener("click", () => closeOverlays());
   $("restartBtn").addEventListener("click", () => { closeOverlays(); respawnPlayer("Respawned on Ocean Drive"); });
+  if (IS_TOUCH) setupTouchControls();
   addEventListener("resize", () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
@@ -371,13 +432,83 @@ function bindInput() {
 }
 let mouseX = innerWidth / 2;
 
+// ---------- touch controls (virtual joystick + hold buttons) ----------
+function setupTouchControls() {
+  const base = $("joyBase"), knob = $("joyKnob");
+  let joyId = null;
+  const setKnob = (dx, dy) => { knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`; };
+  const joyUpdate = (e) => {
+    const r = base.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const maxR = Math.max(30, r.width * 0.34);
+    const len = Math.hypot(dx, dy);
+    if (len > maxR) { dx = (dx / len) * maxR; dy = (dy / len) * maxR; }
+    setKnob(dx, dy);
+    const nx = dx / maxR, ny = dy / maxR;
+    if (Math.hypot(nx, ny) < 0.12) { touchAxis.x = 0; touchAxis.y = 0; }
+    else { touchAxis.x = nx; touchAxis.y = ny; }
+    touchAxis.active = true;
+  };
+  const joyReset = () => { joyId = null; touchAxis.x = 0; touchAxis.y = 0; touchAxis.active = false; setKnob(0, 0); };
+  base.addEventListener("pointerdown", (e) => { e.preventDefault(); joyId = e.pointerId; try { base.setPointerCapture(e.pointerId); } catch {} joyUpdate(e); });
+  base.addEventListener("pointermove", (e) => { if (e.pointerId === joyId) joyUpdate(e); });
+  base.addEventListener("pointerup", (e) => { if (e.pointerId === joyId) joyReset(); });
+  base.addEventListener("pointercancel", (e) => { if (e.pointerId === joyId) joyReset(); });
+
+  // Hold-to-activate button: registers a real key code while held (rob/jump/handbrake
+  // reuse the keyboard paths in step()), and optionally fires a one-shot action on press.
+  const bindHold = (el, code, onDown) => {
+    const end = () => { el.classList.remove("held"); if (code) keys.delete(code); };
+    el.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      try { el.setPointerCapture(e.pointerId); } catch {}
+      el.classList.add("held");
+      if (code) keys.add(code);
+      onDown?.();
+    });
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  };
+  bindHold($("btnInteract"), "KeyE", () => { if (state.started && !state.dead && !state.overlay) interactKey(); });
+  bindHold($("btnJump"), "Space", null);
+  const fireBtn = $("btnFire");
+  fireBtn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    fireBtn.classList.add("held");
+    if (state.started && !state.dead && !state.overlay && !state.currentCar && state.weapon === 1) shoot();
+  });
+  const fireEnd = () => fireBtn.classList.remove("held");
+  fireBtn.addEventListener("pointerup", fireEnd);
+  fireBtn.addEventListener("pointercancel", fireEnd);
+
+  document.querySelectorAll("#touchUtils button[data-act]").forEach((b) => {
+    b.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!state.started || state.dead) return;
+      const act = b.dataset.act;
+      if (act === "map") setOverlay(state.overlay === "map" ? null : "map");
+      else if (act === "phone") setOverlay(state.overlay === "phone" ? null : "phone");
+      else if (act === "pause") setOverlay(state.overlay ? null : "pause");
+      else if (act === "cam" && state.currentCar) { state.hoodCam = !state.hoodCam; toast(state.hoodCam ? "Hood cam" : "Chase cam", 900); }
+      else if (act === "lights" && state.currentCar) { state.headlights = !state.headlights; toast(state.headlights ? "Lights on" : "Lights off", 700); }
+      else if (act === "radio") { audio.cycleStation(); toast(audio.stationName(), 1400); }
+      else if (act === "weapon") setWeapon(state.weapon === 1 ? 0 : 1);
+    });
+  });
+  // No long-press context menus or page-level pinch zoom on touch devices
+  renderer.domElement.addEventListener("contextmenu", (e) => e.preventDefault());
+  document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+}
+
 function startGame(fromShot) {
   state.started = true;
   $("startscreen").classList.add("hidden");
   $("hud").classList.remove("hidden");
+  if (IS_TOUCH) $("touchui").classList.remove("hidden");
   if (!BENCH && !fromShot) {
     phoneMsg("Welcome to <b>Marea City</b>, driver. Orange coupe's yours — keys on Ocean Drive. Follow the gold job marker.");
-    toast("Find your orange coupe — press E by the driver door", 4200);
+    toast(IS_TOUCH ? "Left stick to move · drag to look" : "Find your orange coupe — press E by the driver door", 4200);
   } else {
     phoneMsg("Welcome to <b>Marea City</b>.", true);
   }
@@ -441,8 +572,8 @@ function enterCar(car, jacked) {
     addWanted(1);
     toast("CARJACKED!", 1600); audio.blip("bad");
     peds.triggerFlee(p.x, p.z, 3);
-  } else if (car.isBoat) toast("Boat — W/S throttle, A/D steer", 1800);
-  else toast(wasKind === "police" ? "Police cruiser acquired" : "Drive: W A S D · Space handbrake · E exit", 1800);
+  } else if (car.isBoat) toast(IS_TOUCH ? "Boat — left stick throttle/steer" : "Boat — W/S throttle, A/D steer", 1800);
+  else toast(wasKind === "police" ? "Police cruiser acquired" : IS_TOUCH ? "Left stick drive · BRAKE hold · EXIT to leave" : "Drive: W A S D · Space handbrake · E exit", 1800);
   audio.blip("ok");
 }
 function exitCar() {
@@ -808,6 +939,14 @@ function step(dt, scripted = null) {
       if (keys.has("KeyA") || keys.has("ArrowLeft")) carInput.steer = -1;
       if (keys.has("KeyD") || keys.has("ArrowRight")) carInput.steer = 1;
       carInput.handbrake = keys.has("Space");
+      if (touchAxis.active) {
+        if (touchAxis.y < -0.08) carInput.throttle = Math.max(carInput.throttle, -touchAxis.y * 0.95);
+        else if (touchAxis.y > 0.08) {
+          if (fs > 0.6) carInput.brake = Math.max(carInput.brake, touchAxis.y);
+          else carInput.throttle = Math.min(carInput.throttle, -touchAxis.y * 0.65);
+        }
+        if (Math.abs(touchAxis.x) > 0.08) carInput.steer = touchAxis.x;
+      }
     }
     const p = state.currentCar.body.translation();
     player.setPosition(p.x, p.y + 0.4, p.z);
@@ -825,9 +964,17 @@ function step(dt, scripted = null) {
       if (wish.lengthSq() > 0) wish.normalize();
       speedMul = keys.has("ShiftLeft") || keys.has("ShiftRight") ? 1.9 : 1;
       jump = keys.has("Space");
+      if (touchAxis.active) {
+        const jm = Math.hypot(touchAxis.x, touchAxis.y);
+        if (jm > 0.08) {
+          wish.set(0, 0, 0).addScaledVector(fwd, -touchAxis.y).addScaledVector(right, touchAxis.x).normalize();
+          speedMul = jm > 0.92 ? 1.9 : Math.max(0.4, Math.min(1, jm * 1.25)); // push stick to edge = sprint
+        }
+      }
     }
     player.update(dt, wish, speedMul, jump, state.weapon === 1);
   }
+  if (!Number.isFinite(state.cash)) state.cash = 250; // economy must never be poisoned by a bad payout
   if (state.buyCd > 0) state.buyCd -= dt;
   if (state.ammoCd > 0) state.ammoCd -= dt;
   if (muzzleLight && muzzleLight.intensity > 0) muzzleLight.intensity = Math.max(0, muzzleLight.intensity - 900 * dt);
@@ -909,6 +1056,20 @@ function updateHUD(dn) {
   $("speed").textContent = state.currentCar ? `${Math.round(spd)} km/h` : "";
   $("clock").textContent = dn.clockTxt + (player.swimming ? " · swimming" : "");
   $("phone-clock").textContent = dn.clockTxt;
+  if (IS_TOUCH) {
+    // dim stick/action cluster while an overlay is open (utility row stays tappable)
+    const jb = $("joyBase"), tb = $("touchBtns"), ov = String(!!state.overlay);
+    if (jb && jb.dataset.ov !== ov) { jb.dataset.ov = ov; jb.style.opacity = state.overlay ? "0.2" : "1"; if (tb) tb.style.opacity = jb.style.opacity; }
+    const bi = $("btnInteract"), bj = $("btnJump"), bf = $("btnFire");
+    const lt = state.currentCar ? "EXIT" : "E";
+    if (bi && bi.textContent !== lt) bi.textContent = lt;
+    const jt = state.currentCar ? "BRAKE" : "JUMP";
+    if (bj && bj.textContent !== jt) bj.textContent = jt;
+    if (bf) {
+      const show = state.weapon === 1 && !state.currentCar;
+      if (bf.classList.contains("hidden") === show) bf.classList.toggle("hidden", !show);
+    }
+  }
   if (readyFrames % 30 === 0) {
     const n = frameTimes.length;
     if (n) {
