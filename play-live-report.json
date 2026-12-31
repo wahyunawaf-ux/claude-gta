@@ -1,0 +1,334 @@
+{
+  "base": "https://wahyunawaf-ux.github.io/claude-gta/",
+  "generatedAt": "2026-12-31T13:28:54.841Z",
+  "steps": {
+    "start": {
+      "started": true,
+      "playerStart": {
+        "x": 6486.10009765625,
+        "y": 1.340000033378601,
+        "z": -1359.6419677734375
+      }
+    },
+    "walkToCar": {
+      "label": "walkToCar",
+      "reached": true,
+      "endDist": 3,
+      "endPos": {
+        "x": 6490.0830078125,
+        "y": 0.9092143177986145,
+        "z": -1362.2432861328125
+      },
+      "basis": {
+        "fwd": {
+          "x": 0,
+          "z": 1
+        },
+        "right": {
+          "x": -1,
+          "z": 0
+        },
+        "walkCalibMeters": [
+          0,
+          0.22998046875
+        ]
+      },
+      "recalibrations": 0
+    },
+    "enterCar": {
+      "inCar": true
+    },
+    "drive": {
+      "startPos": {
+        "x": 6493,
+        "z": -1363
+      },
+      "endPos": {
+        "x": 6497,
+        "z": -1363
+      },
+      "distance": 4,
+      "maxSpeedKmh": 17,
+      "endSpeedKmh": 17,
+      "yawChangeSteerRad": 0.02,
+      "hadMovement": true,
+      "samples": [
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6493,
+          "z": -1363,
+          "kmh": 0
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        },
+        {
+          "x": 6494,
+          "z": -1363,
+          "kmh": 17
+        }
+      ]
+    },
+    "exitCar": {
+      "inCar": false,
+      "player": {
+        "x": 6498.24755859375,
+        "y": 1.100000023841858,
+        "z": -1361.3048095703125
+      }
+    },
+    "mapOverlay": {
+      "overlay": "map"
+    },
+    "phoneOverlay": {
+      "overlay": "phone"
+    },
+    "pauseOverlay": {
+      "overlay": "pause"
+    },
+    "overlaysClosed": null,
+    "wanted": {
+      "before": 0,
+      "after": 0.488,
+      "hud": "★★★★★",
+      "cashBefore": 250,
+      "shotLog": [
+        {
+          "click": 1,
+          "shotsFiredDelta": 1,
+          "wanted": 0.25
+        },
+        {
+          "click": 2,
+          "shotsFiredDelta": 0,
+          "wanted": 0.25
+        },
+        {
+          "click": 3,
+          "shotsFiredDelta": 0,
+          "wanted": 0.25
+        },
+        {
+          "click": 4,
+          "shotsFiredDelta": 0,
+          "wanted": 0.24
+        },
+        {
+          "click": 5,
+          "shotsFiredDelta": 1,
+          "wanted": 0.49
+        },
+        {
+          "click": 6,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        },
+        {
+          "click": 7,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        },
+        {
+          "click": 8,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        },
+        {
+          "click": 9,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        },
+        {
+          "click": 10,
+          "shotsFiredDelta": 0,
+          "wanted": 0.49
+        }
+      ]
+    },
+    "walkIntoShop": {
+      "legToDoor": {
+        "label": "walkToDoor",
+        "reached": false,
+        "endDist": 1.1,
+        "endPos": {
+          "x": 6480.1591796875,
+          "y": 0.910084068775177,
+          "z": -1368.1536865234375
+        },
+        "basis": {
+          "fwd": {
+            "x": 0,
+            "z": 1
+          },
+          "right": {
+            "x": -1,
+            "z": 0
+          },
+          "walkCalibMeters": [
+            0,
+            0.00048828125
+          ]
+        },
+        "recalibrations": 3
+      },
+      "legInside": {
+        "label": "walkIntoShop",
+        "reached": true,
+        "endDist": 0.5,
+        "endPos": {
+          "x": 6479.4453125,
+          "y": 1.0296406745910645,
+          "z": -1366.559814453125
+        },
+        "basis": {
+          "fwd": {
+            "x": 0,
+            "z": 1
+          },
+          "right": {
+            "x": -1,
+            "z": 0
+          },
+          "walkCalibMeters": [
+            0,
+            0.00048828125
+          ]
+        },
+        "recalibrations": 0
+      },
+      "legCounter": {
+        "label": "walkToCounter",
+        "reached": true,
+        "endDist": 2.1,
+        "endPos": {
+          "x": 6477.19482421875,
+          "y": 1.0300015211105347,
+          "z": -1364.76904296875
+        },
+        "basis": {
+          "fwd": {
+            "x": 0,
+            "z": 1
+          },
+          "right": {
+            "x": -1,
+            "z": 0
+          },
+          "walkCalibMeters": [
+            0,
+            0.00048828125
+          ]
+        },
+        "recalibrations": 0
+      },
+      "shop": "UMI COUNTER"
+    },
+    "shopBuy": {
+      "distToCenter": 2.1,
+      "cashBefore": 250,
+      "cashAfter": 232,
+      "prompt": "UMI COUNTER — E buy $18 · hold E to rob"
+    },
+    "shopRob": {
+      "completed": true,
+      "heldMs": 56821,
+      "cashBefore": 232,
+      "cashAfter": 412,
+      "wantedBefore": 0.4156666666666666,
+      "wantedAfter": 2.389666666666667,
+      "prompt": ""
+    },
+    "walkOutShop": {
+      "label": "walkOutShop",
+      "reached": false,
+      "endDist": 4.3,
+      "endPos": {
+        "x": 6480.77392578125,
+        "y": 0.9100886583328247,
+        "z": -1368.3482666015625
+      },
+      "basis": {
+        "fwd": {
+          "x": 0,
+          "z": 1
+        },
+        "right": {
+          "x": -1,
+          "z": 0
+        },
+        "walkCalibMeters": [
+          0,
+          0.00048828125
+        ]
+      },
+      "recalibrations": 0
+    },
+    "final": {
+      "playerFinite": true,
+      "player": {
+        "x": 6480.77392578125,
+        "y": 0.910091757774353,
+        "z": -1368.3482666015625
+      },
+      "wanted": 2.3576666666666704,
+      "cash": 412
+    }
+  },
+  "errors": []
+}
