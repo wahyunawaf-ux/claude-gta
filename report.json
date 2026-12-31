@@ -2,8 +2,8 @@
   "errors": [],
   "stats": {
     "world": {
-      "colliders": 9965,
-      "buildingsKept": 2031
+      "colliders": 9963,
+      "buildingsKept": 2029
     },
     "cars": {
       "cars": 76,
@@ -30,13 +30,13 @@
       "groundedAtEnd": true
     },
     "drive": {
-      "distance": 122,
-      "maxSpeedKmh": 205.2,
+      "distance": 541,
+      "maxSpeedKmh": 254.6,
       "finite": true
     },
     "exitCar": {
       "playerFinite": true,
-      "carFwdSpeed": 0
+      "carFwdSpeed": 20.7
     },
     "bridge": {
       "startX": 4581,
@@ -52,8 +52,49 @@
       "climbedOut": true,
       "finite": true
     },
+    "shopEntry": {
+      "allEntered": true,
+      "sites": [
+        {
+          "shop": "UMI COUNTER",
+          "suppressed": 1370,
+          "entered": true,
+          "endDistIn": 0,
+          "exited": true,
+          "endDistOut": 0.1,
+          "finite": true
+        },
+        {
+          "shop": "CAFÉ BRISA",
+          "suppressed": 1394,
+          "entered": true,
+          "endDistIn": 0,
+          "exited": true,
+          "endDistOut": 0,
+          "finite": true
+        },
+        {
+          "shop": "FORNO VIVO",
+          "suppressed": 1370,
+          "entered": true,
+          "endDistIn": 0.1,
+          "exited": true,
+          "endDistOut": 0,
+          "finite": true
+        },
+        {
+          "shop": "BARREL & BLOOM",
+          "suppressed": 1397,
+          "entered": true,
+          "endDistIn": 0.1,
+          "exited": true,
+          "endDistOut": 0.1,
+          "finite": true
+        }
+      ]
+    },
     "collision": {
-      "endDistToCenter": 29.8,
+      "endDistToCenter": 29.3,
       "halfDiag": 24.6,
       "noPassThrough": true,
       "finite": true
@@ -79,12 +120,12 @@
     }
   },
   "perf": {
-    "renderMsAvg": 49.6,
-    "renderMsMax": 448.5,
-    "geometries": 170,
+    "renderMsAvg": 49,
+    "renderMsMax": 437.4,
+    "geometries": 186,
     "textures": 13,
-    "calls": 194,
-    "triangles": 228448,
+    "calls": 210,
+    "triangles": 228616,
     "note": "SwiftShader software rendering in this VM; numbers are a floor, real GPUs will be far faster."
   },
   "audits": {
@@ -106,8 +147,8 @@
       "potentialOverlaps": 1
     }
   },
-  "simSteps": 6364,
+  "simSteps": 13804,
   "ok": true,
   "harnessErrors": [],
-  "generatedAt": "2026-12-28T15:06:17.588Z"
+  "generatedAt": "2026-12-31T12:37:47.597Z"
 }
